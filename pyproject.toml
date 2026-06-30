@@ -1,0 +1,15 @@
+[project]
+name = "nba-dashboard"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.9"
+dependencies = [
+    "nba-api>=1.11.4",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "plotly>=6.8.0",
+    "scipy>=1.15.3",
+    "shinywidgets>=0.8.1",
+    "websockets<16.0",
+]
