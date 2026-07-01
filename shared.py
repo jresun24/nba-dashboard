@@ -4,8 +4,9 @@ import pandas as pd
 
 # Load data
 app_dir = Path(__file__).parent
-players_df = pd.read_csv(app_dir / "players.csv", dtype={"person_id": str})
-careers_df = pd.read_csv(app_dir / "careers.csv", dtype={"person_id": str})
+lake_dir = Path(__file__).resolve().parents[1] / "data_lake" / "bronze" / "nba-dashboard"
+players_df = pd.read_csv(lake_dir / "players.csv", dtype={"person_id": str})
+careers_df = pd.read_csv(lake_dir / "careers.csv", dtype={"person_id": str})
 
 # Define the stats to compare
 stats = ["PTS", "FG_PCT", "FG3_PCT", "FT_PCT", "REB", "AST", "STL", "BLK"]

@@ -4,11 +4,14 @@ from pathlib import Path
 import pandas as pd
 from nba_api.stats.endpoints import commonallplayers, playercareerstats
 
+lake_dir = Path(__file__).resolve().parents[1] / "data_lake" / "bronze" / "nba-dashboard"
+lake_dir.mkdir(parents=True, exist_ok=True)
+
 players = commonallplayers.CommonAllPlayers().get_data_frames()[0]
 players.columns = players.columns.str.lower().str.replace(" ", "_")
 players["person_id"] = players["person_id"].astype(str)
 
-f = Path("nba-dashboard") / "players.csv"
+f = lake_dir / "players.csv"
 players.to_csv(f, index=False)
 
 # Get career stats for each player (one row per player per season)
@@ -22,7 +25,7 @@ for id in players["person_id"]:
     # Avoid getting rate-limited
     time.sleep(1)
 
-f = Path(__file__).parent / "careers_all.csv"
+f = lake_dir / "careers_all.csv"
 careers.to_csv(f, index=False)
 
 # Columns to use for the visualizations
@@ -54,5 +57,5 @@ careers = (
 # Merge with players to get from_year and to_year
 careers = careers.merge(players[["person_id", "from_year", "to_year"]], on="person_id")
 
-f = Path(__file__).parent / "careers.csv"
+f = lake_dir / "careers.csv"
 careers.to_csv(f, index=False)
